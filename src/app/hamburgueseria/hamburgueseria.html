@@ -1,0 +1,59 @@
+<div class="upperBar">
+  <div class="ajustes"></div>
+  <div class="appIcon"></div>
+  @if (!intentoSesion && !sesionIniciada){
+    <button (click)="intentarIniciarSesion()">Iniciar sesión</button>
+  } @else if (sesionIniciada){
+    <div class="user" (click)="cerrarSesion()"></div>
+  }
+</div>
+
+@if (intentoSesion && !sesionIniciada){
+  <div class="selectorIS">
+    <label for="user" style="font-weight: bold">Usuario:</label>
+    <input type="text" name="userInput" id="user" [(ngModel)]="userInput">
+
+    <label for="password" style="font-weight: bold">Contraseña:</label>
+    <input type="password" name="passwordInput" id="password" [(ngModel)]="passwordInput">
+
+    <button (click)="inicioSesion()">Iniciar sesión</button>
+  </div>
+} @else if (!intentoSesion || sesionIniciada){
+  <div class="selector">
+    <div class="hamb" (click)="cambioHamburguesas()"></div>
+    <div class="soda" (click)="cambioBebidas()"></div>
+  </div>
+
+  @if (hamburguesa){
+    <div class="productos">
+      @for (producto of productos; track producto){
+        @if (producto.categoria=="hamburguesa"){
+          <button
+            [class.sinStock]="producto.stock==0"
+            [class.hayStock]="producto.stock>0"
+            [class.seleccionadoUser]="producto.usuarioId==idUsuarioActual"
+            [disabled]="producto.stock==0"
+            (click)="pedirProducto(producto.id)"
+          >{{producto.nombre}}</button>
+        }
+      }
+    </div>
+  } @else {
+    <div class="productos">
+      @for (producto of productos; track producto){
+        @if (producto.categoria=="bebida"){
+          <button
+            [class.sinStock]="producto.stock==0"
+            [class.hayStock]="producto.stock>0"
+            [class.seleccionadoUser]="producto.usuarioId==idUsuarioActual"
+            [disabled]="producto.stock==0"
+            (click)="pedirProducto(producto.id)"
+          >{{producto.nombre}}</button>
+        }
+      }
+    </div>
+  }
+}
+
+
+

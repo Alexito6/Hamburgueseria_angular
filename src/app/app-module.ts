@@ -3,15 +3,19 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
+import { Hamburgueseria } from './hamburgueseria/hamburgueseria';
+import {FormsModule} from "@angular/forms";
 
 @NgModule({
   declarations: [
-    App
+    App,
+    Hamburgueseria
   ],
-  imports: [
-    BrowserModule,
-    AppRoutingModule
-  ],
+    imports: [
+        BrowserModule,
+        AppRoutingModule,
+        FormsModule
+    ],
   providers: [
     provideBrowserGlobalErrorListeners(),
   ],
